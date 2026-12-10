@@ -70,7 +70,7 @@ enum BranchType: String, CaseIterable, Identifiable {
 final class AppModel: ObservableObject {
     @Published var repos: [String] = []
     @Published var jobs: [CommitJob] = []
-    @Published var reposRoot: String = UserDefaults.standard.string(forKey: "reposRoot") ?? "~/Documents/REPS/BITBUCKET" {
+    @Published var reposRoot: String = UserDefaults.standard.string(forKey: "reposRoot") ?? "~/Developer" {
         didSet {
             UserDefaults.standard.set(reposRoot, forKey: "reposRoot")
             reloadRepos()

@@ -155,8 +155,8 @@ struct BranchView: View {
                 ForEach(BranchType.allCases) { Text($0.rawValue).tag($0) }
             }
             .pickerStyle(.segmented)
-            TextField(tr("branch.ticket"), text: $key, prompt: Text("AC2-1014"))
-            TextField(tr("branch.description"), text: $desc, prompt: Text("SM-accountSetup-applicantCenter-sexTooltip-remove-issue"))
+            TextField(tr("branch.ticket"), text: $key, prompt: Text("PROJ-123"))
+            TextField(tr("branch.description"), text: $desc, prompt: Text("login-page-fix-button-alignment"))
 
             LabeledContent(tr("branch.from", filtered.count)) {
                 HStack {
@@ -379,7 +379,7 @@ struct CommitView: View {
                 }
             }
 
-            TextField(tr("commit.message"), text: current.message, prompt: Text("AC2-1014: Added …"), axis: .vertical)
+            TextField(tr("commit.message"), text: current.message, prompt: Text("PROJ-123: Add …"), axis: .vertical)
                 .lineLimit(2...4)
             DatePicker(tr("commit.when"), selection: current.date, in: Date()..., displayedComponents: [.date, .hourAndMinute])
             Toggle(tr("commit.push"), isOn: $push)
@@ -630,7 +630,7 @@ struct SettingsView: View {
 
             Section(tr("settings.origin")) {
                 RepoPicker(repo: $model.selectedRepo)
-                TextField("origin", text: $remote, prompt: Text("ssh://git@bitbucket…/repo.git"))
+                TextField("origin", text: $remote, prompt: Text("git@github.com:user/repo.git"))
                     .font(.system(.body, design: .monospaced))
                     .disabled(model.selectedRepo.isEmpty || busy)
                 HStack {
